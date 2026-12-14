@@ -51,8 +51,8 @@ CREATE TABLE IF NOT EXISTS item (
     status VARCHAR(50) DEFAULT 'active',
 
     
-    -- Foreign key constraint (assuming you have a users table)
-    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+    -- Foreign key constraint (assuming you have a "user" table)
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS service (
