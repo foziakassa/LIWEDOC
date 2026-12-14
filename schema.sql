@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS advertisements (
 );
 
 CREATE TABLE IF NOT EXISTS item (
-    id SERIAL PRIMARY KEY,
+    id  UUID PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     description TEXT,
     category VARCHAR(100) NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS item (
     email VARCHAR(255),
     preferred_contact_method VARCHAR(50),
     image_urls TEXT[] DEFAULT '{}',
-    user_id INTEGER NOT NULL,
+    user_id  UUID NOT NULL,
     createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(50) DEFAULT 'active',
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS item (
 );
 
 CREATE TABLE IF NOT EXISTS service (
-    id SERIAL PRIMARY KEY,
+  id UUID PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     description TEXT,
     category VARCHAR(100) NOT NULL,
@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS service (
     email VARCHAR(255),
     preferred_contact_method VARCHAR(50),
     image_urls TEXT[] DEFAULT '{}',
-    user_id INTEGER NOT NULL,
+    user_id UUID NOT NULL,
     createdat TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     deleted_at TIMESTAMP WITH TIME ZONE,
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS service (
 
 
 CREATE TABLE IF NOT EXISTS "ActivationToken" (
-    "id" INTEGER PRIMARY KEY,  -- This stores the user ID directly
+    "id" UUID PRIMARY KEY,  -- This stores the user ID directly
     "Token" VARCHAR(255) NOT NULL UNIQUE,
     "Createdat" TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     "Expiredat" TIMESTAMP WITH TIME ZONE NOT NULL,
@@ -90,7 +90,7 @@ CREATE TABLE IF NOT EXISTS "ActivationToken" (
 
 
 CREATE TABLE IF NOT EXISTS plans (
-  id SERIAL PRIMARY KEY,
+  id UUID PRIMARY KEY,
   name VARCHAR(50) NOT NULL,
   price DECIMAL(10, 2) NOT NULL,
   posts_count INTEGER NOT NULL,
@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS plans (
 );
 
 CREATE TABLE IF NOT EXISTS charities (
-    id SERIAL PRIMARY KEY,
+    id UUID PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
     image BYTEA,                           -- Stores image as binary data
